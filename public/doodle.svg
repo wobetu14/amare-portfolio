@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <g fill="none" stroke="#0a3d33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.06">
+    <!-- leaf -->
+    <path d="M34 54c14-22 40-22 54 0-14 22-40 22-54 0Z"/>
+    <path d="M34 54c18-6 36-6 54 0"/>
+    <!-- wheat spike -->
+    <path d="M232 34v40"/>
+    <path d="M232 42c-8-4-14-2-16 4 8 2 14 0 16-4Zm0 0c8-4 14-2 16 4-8 2-14 0-16-4Z"/>
+    <path d="M232 54c-8-4-14-2-16 4 8 2 14 0 16-4Zm0 0c8-4 14-2 16 4-8 2-14 0-16-4Z"/>
+    <path d="M232 66c-8-4-14-2-16 4 8 2 14 0 16-4Zm0 0c8-4 14-2 16 4-8 2-14 0-16-4Z"/>
+    <!-- water drop -->
+    <path d="M150 190c-12 14-20 24-20 34a20 20 0 0 0 40 0c0-10-8-20-20-34Z"/>
+    <!-- sun -->
+    <circle cx="70" cy="220" r="14"/>
+    <path d="M70 196v-10M70 254v-10M46 220H36M104 220H94M53 203l-7-7M94 194l-7 7M53 237l-7 7M94 246l-7-7"/>
+    <!-- sprout -->
+    <path d="M250 210v34"/>
+    <path d="M250 224c-10 0-18-6-18-16 10 0 18 6 18 16Z"/>
+    <path d="M250 218c10 0 18-6 18-16-10 0-18 6-18 16Z"/>
+    <!-- small leaf pair -->
+    <path d="M150 70c8-12 22-12 30 0-8 12-22 12-30 0Z"/>
+  </g>
+</svg>

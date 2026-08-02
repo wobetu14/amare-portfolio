@@ -1,0 +1,146 @@
+.contact {
+  background: var(--surface);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact__channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact__channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+}
+
+.contact__channel--static {
+  cursor: default;
+}
+
+.contact__channel-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--wa-bubble-out);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.contact__channel-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  overflow: hidden;
+}
+
+.contact__channel-text strong {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.contact__channel-text span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact__form-wrap {
+  padding: 28px;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.contact__form input,
+.contact__form textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--wa-panel);
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  resize: vertical;
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus {
+  outline: none;
+  border-color: var(--wa-green);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.16);
+}
+
+.contact__submit {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.contact__success {
+  text-align: center;
+  padding: 20px 8px;
+  animation: successPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes successPop {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+.contact__success-icon {
+  font-size: 2.6rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.contact__success p {
+  color: var(--ink-muted);
+  max-width: 40ch;
+  margin: 0 auto 18px;
+}
+
+.contact__success-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 460px) {
+  .contact__channels {
+    grid-template-columns: 1fr;
+  }
+  .contact__success-actions {
+    flex-direction: column;
+  }
+}

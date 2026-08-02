@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Amare Consulting — WhatsApp-inspired theme
+   ========================================================================== */
+
+:root {
+  /* WhatsApp palette */
+  --wa-header: #008069;      /* primary green (top bar / brand) */
+  --wa-dark: #075e54;        /* deep teal */
+  --wa-teal: #128c7e;        /* teal */
+  --wa-green: #25d366;       /* accent / action green */
+  --wa-green-dark: #1da851;
+  --wa-bubble-out: #d9fdd3;  /* outgoing message bubble */
+  --wa-bubble-in: #ffffff;   /* incoming message bubble */
+  --wa-chat-bg: #efe7dd;     /* chat wallpaper base */
+  --wa-panel: #f0f2f5;       /* app panel background */
+  --wa-blue: #34b7f1;        /* link blue / read ticks */
+
+  --ink: #111b21;            /* primary text */
+  --ink-soft: #3b4a54;       /* secondary text */
+  --ink-muted: #667781;      /* muted text / timestamps */
+  --line: #e9edef;           /* dividers */
+  --surface: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(11, 20, 26, 0.08);
+  --shadow-md: 0 6px 18px rgba(11, 20, 26, 0.12);
+  --shadow-lg: 0 16px 40px rgba(11, 20, 26, 0.18);
+
+  --radius: 14px;
+  --radius-lg: 20px;
+  --maxw: 1120px;
+
+  font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--wa-panel);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--wa-panel);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  margin: 0 0 0.4em;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--wa-teal);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--wa-header);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Layout helpers ---- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 84px 0;
+  scroll-margin-top: 72px; /* offset for sticky navbar */
+}
+
+.section--tinted {
+  background: var(--wa-panel);
+}
+
+.section__head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.section__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wa-header);
+  background: var(--wa-bubble-out);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.section__title {
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+}
+
+.section__subtitle {
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  --btn-bg: var(--wa-green);
+  --btn-fg: #08120e;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease,
+    background 0.2s ease, filter 0.2s ease;
+  will-change: transform;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.03);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  --btn-bg: var(--wa-green);
+  --btn-fg: #08120e;
+}
+
+.btn--ghost {
+  --btn-bg: rgba(255, 255, 255, 0.14);
+  --btn-fg: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+
+.btn--outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--wa-header);
+  border: 1.5px solid var(--wa-header);
+  box-shadow: none;
+}
+
+.btn--outline:hover {
+  --btn-bg: var(--wa-bubble-out);
+}
+
+/* ---- Scroll reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--wa-bubble-out);
+}

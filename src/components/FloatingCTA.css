@@ -1,0 +1,64 @@
+.fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  background: var(--wa-green);
+  color: #08120e;
+  border-radius: 999px;
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: fabIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fab:hover {
+  transform: translateY(-3px) scale(1.02);
+  color: #08120e;
+}
+
+.fab__icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  animation: fabBob 2.6s ease-in-out infinite;
+}
+
+.fab__label {
+  max-width: 0;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.92rem;
+  opacity: 0;
+  transition: max-width 0.35s ease, opacity 0.3s ease, padding 0.35s ease;
+}
+
+.fab:hover .fab__label {
+  max-width: 160px;
+  opacity: 1;
+  padding-right: 22px;
+}
+
+@keyframes fabIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fabBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 520px) {
+  .fab {
+    right: 16px;
+    bottom: 16px;
+  }
+}

@@ -1,0 +1,120 @@
+.about {
+  background: var(--surface);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about__bio p {
+  color: var(--ink-soft);
+  font-size: 1.03rem;
+}
+
+.about__subhead {
+  font-size: 1.1rem;
+  margin: 30px 0 16px;
+  color: var(--ink);
+}
+
+.about__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about__tag {
+  background: var(--wa-bubble-out);
+  color: #0a3d33;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about__tag:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.about__partners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about__partner {
+  font-weight: 700;
+  color: var(--wa-header);
+  background: var(--wa-panel);
+  border: 1px solid var(--line);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.about__card {
+  padding: 28px;
+  text-align: center;
+  position: sticky;
+  top: 84px;
+}
+
+.about__avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--wa-green), var(--wa-teal));
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.about__card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+.about__role {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  margin-bottom: 22px;
+}
+
+.about__card h5 {
+  text-align: left;
+  color: var(--wa-header);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 18px 0 10px;
+}
+
+.about__list {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.about__list li {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+  .about__card {
+    position: static;
+  }
+}
