@@ -4,21 +4,43 @@ import { mailHref, whatsappHref, whatsappCallHref } from '../utils/links'
 import Reveal from './Reveal'
 import './Contact.css'
 
+// Web3Forms delivers the contact form straight to contact.email — no backend.
+// Free access key from https://web3forms.com; safe to expose publicly. Override
+// it with VITE_WEB3FORMS_ACCESS_KEY in a .env file if you prefer.
+const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'bbd27664-907c-4cfe-96f5-8e10f16735fa'
+
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [sent, setSent] = useState(false)
+  // 'idle' | 'sending' | 'sent' | 'error'
+  const [status, setStatus] = useState('idle')
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
-  // No backend — compose an email to the expert with the form contents.
-  const handleSubmit = (e) => {
+  const resetForm = () => setForm({ name: '', email: '', message: '' })
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const subject = `Consultancy inquiry from ${form.name || 'website visitor'}`
-    const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    setStatus('sending')
+    const data = new FormData(e.target)
+    data.append('access_key', WEB3FORMS_ACCESS_KEY)
+    data.append('subject', `Consultancy inquiry from ${form.name || 'website visitor'}`)
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      })
+      const json = await res.json()
+      if (json.success) {
+        setStatus('sent')
+        resetForm()
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   const channels = [
@@ -27,6 +49,8 @@ export default function Contact() {
     { icon: '💬', label: 'WhatsApp', value: 'Chat instantly', href: whatsappHref(), external: true },
     { icon: '📍', label: 'Location', value: contact.location },
   ]
+
+  const sending = status === 'sending'
 
   return (
     <section id="contact" className="section contact">
@@ -69,12 +93,13 @@ export default function Contact() {
           </Reveal>
 
           <Reveal className="contact__form-wrap card" delay={120}>
-            {sent ? (
+            {status === 'sent' ? (
               <div className="contact__success">
                 <span className="contact__success-icon">✅</span>
                 <h3>Thank you!</h3>
                 <p>
-                  Your email client should now be open with your message. Prefer a quicker route?
+                  Your message has been sent — Dr. Amare will get back to you shortly. Prefer a
+                  quicker route?
                 </p>
                 <div className="contact__success-actions">
                   <a href={whatsappCallHref} target="_blank" rel="noreferrer" className="btn btn--primary">📞 WhatsApp Now</a>
@@ -83,8 +108,32 @@ export default function Contact() {
                   </a>
                 </div>
               </div>
+            ) : status === 'error' ? (
+              <div className="contact__success">
+                <span className="contact__success-icon">⚠️</span>
+                <h3>Something went wrong</h3>
+                <p>
+                  Your message couldn’t be sent just now. Please try again, or reach out directly.
+                </p>
+                <div className="contact__success-actions">
+                  <button type="button" className="btn btn--primary" onClick={() => setStatus('idle')}>
+                    ↺ Try again
+                  </button>
+                  <a href={whatsappHref()} target="_blank" rel="noreferrer" className="btn btn--outline">
+                    💬 WhatsApp
+                  </a>
+                </div>
+              </div>
             ) : (
               <form className="contact__form" onSubmit={handleSubmit}>
+                {/* Honeypot — hidden from users; bots that fill it are flagged as spam. */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  className="contact__honeypot"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
                 <label>
                   Name
                   <input name="name" value={form.name} onChange={update} required placeholder="Your name" />
@@ -111,8 +160,8 @@ export default function Contact() {
                     placeholder="Tell me about your project or inquiry…"
                   />
                 </label>
-                <button type="submit" className="btn btn--primary contact__submit">
-                  ➤ Send message
+                <button type="submit" className="btn btn--primary contact__submit" disabled={sending}>
+                  {sending ? '⏳ Sending…' : '➤ Send message'}
                 </button>
               </form>
             )}
