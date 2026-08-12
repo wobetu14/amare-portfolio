@@ -1,5 +1,5 @@
 import { profile, contact, profilePhoto } from '../data/portfolio'
-import { telHref, mailHref, whatsappHref } from '../utils/links'
+import { gmailHref, whatsappHref } from '../utils/links'
 import './Hero.css'
 
 export default function Hero() {
@@ -17,12 +17,17 @@ export default function Hero() {
           <p className="hero__tagline">{profile.tagline}</p>
 
           <div className="hero__cta">
-            <a href={mailHref('Request for Consultancy Services')} className="btn btn--primary">
-              💬 Request Consultancy
+            <a
+              href={gmailHref('Request for Consultancy Services')}
+              className="btn btn--primary"
+              target="_blank"
+              rel="noreferrer"
+            >
+              ✉️ Send Email
             </a>
-            <a href={telHref} className="btn btn--outline hero__call">
-              📞 Call {contact.phoneDisplay}
-            </a>
+            <span className="btn btn--outline hero__call">
+              📞 {contact.phoneDisplay}
+            </span>
           </div>
 
           <div className="hero__stats">
@@ -56,7 +61,7 @@ export default function Hero() {
               Can we schedule a consultation this week?
             </div>
             <div className="bubble bubble--out">
-              Absolutely. Tap “Request Consultancy” and we’ll set it up. <span className="bubble__time">09:42 ✓✓</span>
+              Absolutely. Tap “Send Email” and we’ll set it up. <span className="bubble__time">09:42 ✓✓</span>
             </div>
           </div>
           <a href={whatsappHref()} target="_blank" rel="noreferrer" className="chat__input">

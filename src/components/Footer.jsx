@@ -1,5 +1,5 @@
 import { contact, practiceAreas, navLinks, profile } from '../data/portfolio'
-import { telHref, mailHref, whatsappHref } from '../utils/links'
+import { mailHref, whatsappHref, whatsappCallHref } from '../utils/links'
 import './Footer.css'
 
 export default function Footer() {
@@ -13,7 +13,7 @@ export default function Footer() {
           <h4>{profile.name}</h4>
           <p>{profile.positioning}</p>
           <div className="footer__socials">
-            <a href={telHref} aria-label="Call">📞</a>
+            <a href={whatsappCallHref} target="_blank" rel="noreferrer" aria-label="Call via WhatsApp">📞</a>
             <a href={mailHref()} aria-label="Email">✉️</a>
             <a href={whatsappHref()} target="_blank" rel="noreferrer" aria-label="WhatsApp">💬</a>
             <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
@@ -44,7 +44,7 @@ export default function Footer() {
           <h5>Get in touch</h5>
           <ul className="footer__contact">
             <li><a href={mailHref()}>{contact.email}</a></li>
-            <li><a href={telHref}>{contact.phoneDisplay}</a></li>
+            <li><a href={whatsappCallHref} target="_blank" rel="noreferrer">{contact.phoneDisplay}</a></li>
             <li>{contact.location}</li>
           </ul>
         </div>

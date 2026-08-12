@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navLinks, profile, profilePhoto } from '../data/portfolio'
-import { telHref } from '../utils/links'
+import { whatsappCallHref } from '../utils/links'
 import './Navbar.css'
 
 export default function Navbar() {
@@ -35,8 +35,14 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href={telHref} className="btn btn--primary nav__cta" onClick={close}>
-            📞 Call now
+          <a
+            href={whatsappCallHref}
+            className="btn btn--primary nav__cta"
+            target="_blank"
+            rel="noreferrer"
+            onClick={close}
+          >
+            📞 WhatsApp Now
           </a>
         </nav>
 

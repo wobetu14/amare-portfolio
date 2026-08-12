@@ -92,11 +92,12 @@
 .hero__call.btn--outline {
   --btn-fg: #fff;
   border-color: rgba(255, 255, 255, 0.7);
+  /* Static number for clients to dial manually — not a clickable link. */
+  cursor: default;
 }
 
 .hero__call.btn--outline:hover {
-  --btn-bg: rgba(255, 255, 255, 0.16);
-  --btn-fg: #fff;
+  transform: none;
 }
 
 .hero__stats {

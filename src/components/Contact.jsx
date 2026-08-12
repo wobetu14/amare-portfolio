@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { contact } from '../data/portfolio'
-import { telHref, mailHref, whatsappHref } from '../utils/links'
+import { mailHref, whatsappHref, whatsappCallHref } from '../utils/links'
 import Reveal from './Reveal'
 import './Contact.css'
 
@@ -22,7 +22,7 @@ export default function Contact() {
   }
 
   const channels = [
-    { icon: '📞', label: 'Call', value: contact.phoneDisplay, href: telHref },
+    { icon: '📞', label: 'Call', value: contact.phoneDisplay, href: whatsappCallHref, external: true },
     { icon: '✉️', label: 'Email', value: contact.email, href: mailHref() },
     { icon: '💬', label: 'WhatsApp', value: 'Chat instantly', href: whatsappHref(), external: true },
     { icon: '📍', label: 'Location', value: contact.location },
@@ -77,7 +77,7 @@ export default function Contact() {
                   Your email client should now be open with your message. Prefer a quicker route?
                 </p>
                 <div className="contact__success-actions">
-                  <a href={telHref} className="btn btn--primary">📞 Call now</a>
+                  <a href={whatsappCallHref} target="_blank" rel="noreferrer" className="btn btn--primary">📞 WhatsApp Now</a>
                   <a href={whatsappHref()} target="_blank" rel="noreferrer" className="btn btn--outline">
                     💬 WhatsApp
                   </a>
