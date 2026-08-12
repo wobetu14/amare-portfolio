@@ -1,4 +1,4 @@
-import { about, profile } from '../data/portfolio'
+import { about, profile, profilePhoto } from '../data/portfolio'
 import Reveal from './Reveal'
 import './About.css'
 
@@ -36,9 +36,9 @@ export default function About() {
 
           <Reveal className="about__side" delay={120}>
             <div className="about__card card">
-              <span className="about__avatar">AH</span>
+              <img className="about__avatar" src={profilePhoto} alt={profile.name} width="96" height="96" />
               <h4>{profile.shortName}</h4>
-              <p className="about__role">Senior International Consultant</p>
+              <p className="about__role">Assistant Professor & Senior International Consultant</p>
 
               <h5>Qualifications</h5>
               <ul className="about__list">

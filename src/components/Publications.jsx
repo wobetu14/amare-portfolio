@@ -19,18 +19,20 @@ export default function Publications() {
             <Reveal className="publications__item card" key={pub.title} delay={(i % 2) * 90}>
               <div className="publications__head">
                 <span className="publications__type">{pub.type}</span>
-                <span className="publications__year">{pub.year}</span>
+                {pub.year && <span className="publications__year">{pub.year}</span>}
               </div>
               <h3 className="publications__title">{pub.title}</h3>
-              <p className="publications__outlet">{pub.outlet}</p>
-              <p className="publications__abstract">{pub.abstract}</p>
+              {pub.outlet && <p className="publications__outlet">{pub.outlet}</p>}
               <div className="publications__actions">
-                <a href={pub.doi} target="_blank" rel="noreferrer" className="publications__doi">
-                  🔗 DOI
-                </a>
-                <a href={pub.doi} target="_blank" rel="noreferrer" className="publications__download">
-                  ⬇ Download
-                </a>
+                {pub.url ? (
+                  <a href={pub.url} target="_blank" rel="noreferrer" className="publications__doi">
+                    🔗 View publication
+                  </a>
+                ) : (
+                  <span className="publications__note">
+                    {pub.type === 'In Press' ? '📝 In press' : '📄 Available on request'}
+                  </span>
+                )}
               </div>
             </Reveal>
           ))}

@@ -152,11 +152,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
+  object-fit: cover;
+  object-position: center top;
   background: linear-gradient(135deg, var(--wa-green), var(--wa-teal));
-  font-weight: 700;
-  font-size: 0.9rem;
 }
 
 .chat__meta {

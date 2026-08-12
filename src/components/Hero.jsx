@@ -1,4 +1,4 @@
-import { profile, contact } from '../data/portfolio'
+import { profile, contact, profilePhoto } from '../data/portfolio'
 import { telHref, mailHref, whatsappHref } from '../utils/links'
 import './Hero.css'
 
@@ -38,7 +38,7 @@ export default function Hero() {
         {/* WhatsApp-style chat card — reinforces the design language */}
         <aside className="hero__chat" aria-hidden="true">
           <div className="chat__bar">
-            <span className="chat__avatar">AH</span>
+            <img className="chat__avatar" src={profilePhoto} alt={profile.shortName} width="40" height="40" />
             <div className="chat__meta">
               <strong>{profile.shortName}</strong>
               <span>typing…</span>

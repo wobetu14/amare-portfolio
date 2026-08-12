@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { navLinks, profile } from '../data/portfolio'
+import { navLinks, profile, profilePhoto } from '../data/portfolio'
 import { telHref } from '../utils/links'
 import './Navbar.css'
 
@@ -20,7 +20,7 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
         <a href="#home" className="nav__brand" onClick={close}>
-          <span className="nav__avatar" aria-hidden="true">AH</span>
+          <img className="nav__avatar" src={profilePhoto} alt={profile.name} width="42" height="42" />
           <span className="nav__brandtext">
             <span className="nav__name">{profile.shortName}</span>
             <span className="nav__status">

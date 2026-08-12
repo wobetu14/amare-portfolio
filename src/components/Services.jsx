@@ -9,7 +9,7 @@ export default function Services() {
       <div className="container">
         <Reveal className="section__head">
           <span className="section__eyebrow">Consultancy Services</span>
-          <h2 className="section__title">Full-spectrum advisory across the agri-environment nexus</h2>
+          <h2 className="section__title">Full-Spectrum Advisory</h2>
           <p className="section__subtitle">
             Evidence-based services spanning agriculture, nutrition, economics, climate, and the environment.
           </p>
