@@ -3,23 +3,13 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
-.footer__grid {
+/* Scoped under .footer so this padding beats the global .container rule
+   (equal specificity would otherwise let .container zero the top padding). */
+.footer .footer__grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
   gap: 40px;
   padding: 64px 20px 48px;
-}
-
-.footer__logo {
-  display: inline-grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--wa-green), var(--wa-teal));
-  color: #fff;
-  font-weight: 700;
-  margin-bottom: 14px;
 }
 
 .footer h4 {
@@ -36,6 +26,9 @@
 .footer h5 {
   color: #fff;
   font-size: 0.95rem;
+  /* h5 isn't in the global heading reset, so zero its default top margin
+     to align these column headings with the brand h4. */
+  margin-top: 0;
   margin-bottom: 16px;
 }
 

@@ -1,5 +1,5 @@
 import { contact, practiceAreas, navLinks, profile } from '../data/portfolio'
-import { mailHref, whatsappHref, whatsappCallHref } from '../utils/links'
+import { mailHref, gmailHref, whatsappHref, whatsappCallHref } from '../utils/links'
 import './Footer.css'
 
 export default function Footer() {
@@ -9,12 +9,11 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__col footer__brand">
-          <span className="footer__logo">AH</span>
           <h4>{profile.name}</h4>
           <p>{profile.positioning}</p>
           <div className="footer__socials">
             <a href={whatsappCallHref} target="_blank" rel="noreferrer" aria-label="Call via WhatsApp">📞</a>
-            <a href={mailHref()} aria-label="Email">✉️</a>
+            <a href={gmailHref()} target="_blank" rel="noreferrer" aria-label="Email">✉️</a>
             <a href={whatsappHref()} target="_blank" rel="noreferrer" aria-label="WhatsApp">💬</a>
             <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
           </div>
