@@ -22,7 +22,7 @@ export default function Navbar() {
         <a href="#home" className="nav__brand" onClick={close}>
           <img className="nav__avatar" src={profilePhoto} alt={profile.name} width="42" height="42" />
           <span className="nav__brandtext">
-            <span className="nav__name">{profile.shortName}</span>
+            <span className="nav__name">{profile.displayName}</span>
             <span className="nav__status">
               <span className="nav__dot" /> online
             </span>

@@ -28,6 +28,8 @@ export const profilePhoto = amarePhoto
 export const profile = {
   name: 'Amare Tesfaw Hunegnaw, PhD',
   shortName: 'Dr. Amare',
+  // Formal short-form name shown in the navbar logo, hero chat heading, and About aside.
+  displayName: 'Amare Tesfaw, PhD',
   title:
     'Assistant Professor & Senior International Consultant — Agriculture, Nutrition, Climate Change, Agribusiness, Agricultural Economics & Environment',
   tagline:

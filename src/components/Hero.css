@@ -97,7 +97,12 @@
 }
 
 .hero__call.btn--outline:hover {
+  /* Static display — keep it identical to its resting state on hover. */
+  --btn-bg: transparent;
+  --btn-fg: #fff;
   transform: none;
+  filter: none;
+  box-shadow: none;
 }
 
 .hero__stats {

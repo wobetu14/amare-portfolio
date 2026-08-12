@@ -45,7 +45,7 @@ export default function Hero() {
           <div className="chat__bar">
             <img className="chat__avatar" src={profilePhoto} alt={profile.shortName} width="40" height="40" />
             <div className="chat__meta">
-              <strong>{profile.shortName}</strong>
+              <strong>{profile.displayName}</strong>
               <span>typing…</span>
             </div>
             <span className="chat__icons">📹 📞</span>
