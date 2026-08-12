@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { contact } from '../data/portfolio'
-import { mailHref, whatsappHref, whatsappCallHref } from '../utils/links'
+import { gmailHref, whatsappHref, whatsappCallHref } from '../utils/links'
 import Reveal from './Reveal'
 import './Contact.css'
 
@@ -45,7 +45,7 @@ export default function Contact() {
 
   const channels = [
     { icon: '📞', label: 'Call', value: contact.phoneDisplay, href: whatsappCallHref, external: true },
-    { icon: '✉️', label: 'Email', value: contact.email, href: mailHref() },
+    { icon: '✉️', label: 'Email', value: contact.email, href: gmailHref(), external: true },
     { icon: '💬', label: 'WhatsApp', value: 'Chat instantly', href: whatsappHref(), external: true },
     { icon: '📍', label: 'Location', value: contact.location },
   ]
