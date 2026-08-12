@@ -6,12 +6,33 @@ import './Navbar.css'
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Scroll-spy: highlight the nav link for whichever section crosses a thin
+  // band near the middle of the viewport.
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.getElementById(link.id))
+      .filter(Boolean)
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
   }, [])
 
   const close = () => setOpen(false)
@@ -31,7 +52,13 @@ export default function Navbar() {
 
         <nav className={`nav__links ${open ? 'is-open' : ''}`}>
           {navLinks.map((link) => (
-            <a key={link.id} href={`#${link.id}`} onClick={close} className="nav__link">
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={close}
+              className={`nav__link ${active === link.id ? 'nav__link--active' : ''}`}
+              aria-current={active === link.id ? 'page' : undefined}
+            >
               {link.label}
             </a>
           ))}
